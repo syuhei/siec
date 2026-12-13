@@ -12,7 +12,7 @@
 <header class="site-header">
 <p class="site-title"><a href="/"><img src="/uploads/2023/11/siec-title-2023.png" alt="清水英語特訓教室"></a></p>
 </header>
-<nav class="main-nav" aria-label="メニュー"><ul><li><a href="/">ホーム</a></li><li><a href="/contacts/">ご連絡＆アクセス</a><ul><li><a href="/directions/">アクセス</a></li></ul></li><li><a href="/category/alumni-voices/">卒業生の声</a></li><li><a href="/shelty/">小学生英語</a></li><li><a href="/class/">教室と授業</a></li><li><a href="/fee/">時間割と授業料</a><ul><li><a href="/flyers/">過去の募集チラシ</a></li></ul></li><li><a href="/history/">清水の実績</a><ul><li><a href="/chikara/">「本物の学力」こそが「生き抜く力」</a></li><li><a href="/another-history/">清水のもう一つの実績</a></li></ul></li><li><a href="/teachers/">講師の紹介</a></li></ul><form class="nav-search" action="/search.html" method="get" role="search"><input type="search" name="q" placeholder="検索" aria-label="サイト内検索"></form></nav>
+<nav class="main-nav" aria-label="メニュー"><ul><li><a href="/">ホーム</a></li><li><a href="/contacts/">ご連絡＆アクセス</a><ul><li><a href="/directions/">アクセス</a></li></ul></li><li><a href="/category/alumni-voices/">卒業生の声</a></li><li><a href="/shelty/">小学生英語</a></li><li><a href="/class/">教室と授業</a></li><li><a href="/fee/">時間割と授業料</a><ul><li><a href="/flyers/">過去の募集チラシ</a></li></ul></li><li><a href="/history/">清水の実績</a><ul><li><a href="/chikara/">「本物の学力」こそが「生き抜く力」</a></li><li><a href="/another-history/">清水のもう一つの実績</a></li></ul></li><li><a href="/teachers/">講師の紹介</a></li></ul><form class="nav-search" action="/search.html" method="get" role="search"><input type="search" name="q" placeholder="検索" aria-label="サイト内検索"><button type="submit" aria-label="検索する"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button></form></nav>
 <main>
 <article><h1>受験に余裕をもって臨める清水英語教室</h1><p class="meta"><time>2017/04/05</time> ｜ <a href="/category/whatsup/">What&#x27;s Up!</a></p>
 <figure class="featured"><img src="/uploads/2018/06/17990191_1468926969795483_9106991031471921029_o.jpg" alt=""></figure>
@@ -46,5 +46,8 @@
 <p>All the photos on this website were taken by Shigeharu Shimizu.</p>
 <p class="prototype-note">静的サイト試作版（WordPressからの移行プロトタイプ）</p>
 </footer>
+<script>
+(function(){var f=document.querySelector('.nav-search');if(!f)return;var i=f.querySelector('input'),b=f.querySelector('button');document.addEventListener('keydown',function(e){if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();f.classList.add('expanded');i.focus();}if(e.key==='Escape'&&document.activeElement===i){i.blur();}});b.addEventListener('click',function(e){if(window.matchMedia('(max-width: 600px)').matches&&!f.classList.contains('expanded')){e.preventDefault();f.classList.add('expanded');i.focus();}});i.addEventListener('blur',function(){if(!i.value)f.classList.remove('expanded');});})();
+</script>
 </body>
 </html>
