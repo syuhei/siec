@@ -12,8 +12,6 @@ a:hover{text-decoration:underline}
 img{max-width:100%;height:auto;display:block}
 figure{margin:1.5em 0}
 figcaption{font-size:.85rem;color:var(--muted);text-align:center;margin-top:.4em}
-.topbar{background:var(--accent-dark);color:#fff;font-size:.85rem;padding:.4rem 1.25rem;display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;justify-content:flex-end}
-.topbar a{color:#fff;font-weight:600}
 .site-header{border-bottom:1px solid var(--line);padding:1.25rem 1.25rem .75rem}
 .site-title{margin:0;font-size:1.4rem;font-weight:700;line-height:1.4;text-align:center}
 .site-title a{color:var(--ink)}
@@ -79,5 +77,4 @@ th,td{border:1px solid var(--line);padding:.5em .75em;text-align:left}
   .features{grid-template-columns:1fr}
   .hero{min-height:300px}
   .hero-title{font-size:1.6rem}
-  .topbar{justify-content:center}
 }
