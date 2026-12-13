@@ -1,0 +1,15 @@
+# SIEC: redirect old WordPress URLs (/wp/...) to the static site
+# Production version. Lives in the repo root so it deploys with the site.
+# In the /test/ folder these rules only match /test/wp/... paths, so the
+# test site is unaffected.
+RewriteEngine On
+# Flattened child pages (must come before the generic rule)
+RewriteRule ^wp/shelty/chikara/?$ /chikara/ [R=301,L]
+RewriteRule ^wp/history/another-history/?$ /another-history/ [R=301,L]
+# Uploaded media
+RewriteRule ^wp/wp-content/uploads/(.*)$ /uploads/$1 [R=301,L]
+# RSS feeds no longer exist; send feed readers to the top page
+RewriteRule ^wp/(feed|comments/feed)/?$ / [R=301,L]
+# Everything else under /wp/
+RewriteRule ^wp/?$ / [R=301,L]
+RewriteRule ^wp/(.*)$ /$1 [R=301,L]
