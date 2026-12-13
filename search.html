@@ -17,14 +17,13 @@
 <h1>サイト内検索</h1><p><input id="q" type="search" placeholder="例：京都大学" aria-label="検索キーワード"></p><div id="results"><p>キーワードを入力してください。</p></div><script>
 const box=document.getElementById('q'), res=document.getElementById('results');
 let data=[];
-fetch('/search.json').then(r=>r.json()).then(d=>{data=d;});
+fetch('/search.json').then(r=>r.json()).then(d=>{data=d;const init=new URLSearchParams(location.search).get('q');if(init){box.value=init;run();}});
 function run(){
  const q=box.value.trim().toLowerCase(); if(!q){res.innerHTML='<p>キーワードを入力してください。</p>';return;}
  const hits=data.filter(e=>(e.title+' '+e.excerpt+' '+e.category).toLowerCase().includes(q));
  res.innerHTML=hits.length?hits.map(e=>`<article class="card"><h2><a href="${e.url}">${e.title}</a></h2><p class="meta"><time>${e.date}</time> ${e.category}</p><p>${e.excerpt}</p></article>`).join(''):'<p>見つかりませんでした。</p>';
 }
 box.addEventListener('input',run);
-const init=new URLSearchParams(location.search).get('q'); if(init){box.value=init;run();}
 </script>
 </main>
 <footer class="site-footer">
