@@ -35,7 +35,7 @@ nav ul ul li{display:block;margin:.25rem 0}
 nav a{color:var(--ink);font-weight:600;font-size:.95rem}
 nav li.current>a{color:var(--accent)}
 .hero{background-size:cover;background-position:center;min-height:420px;display:flex;align-items:flex-end}
-.hero-inner{width:100%;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;padding:6rem 1.25rem 2rem;text-align:center}
+.hero-inner{width:100%;background:linear-gradient(transparent,rgba(0,0,0,.45));color:#fff;padding:6rem 1.25rem 2rem;text-align:center}
 .hero-title{font-family:"Noto Serif JP",serif;font-size:2.2rem;line-height:1.4;margin:0;letter-spacing:.04em}
 .hero-sub{margin:.6em 0 0;font-size:1.05rem}
 .hero-cta{display:inline-block;margin-top:1rem;background:var(--accent);color:#fff;font-weight:700;padding:.6em 1.4em;border-radius:999px}
