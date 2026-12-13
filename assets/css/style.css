@@ -17,8 +17,11 @@ figcaption{font-size:.85rem;color:var(--muted);text-align:center;margin-top:.4em
 .site-title a{color:var(--ink)}
 .site-title img{max-width:680px;width:100%;height:auto;margin:0 auto}
 .site-title span{display:block;font-size:.8rem;font-weight:400;color:var(--muted);letter-spacing:.05em}
-.main-nav{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--line);padding:.55rem 1.25rem}
-.main-nav ul{margin:0}
+.main-nav{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--line);padding:.55rem 1.25rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.main-nav ul{margin:0;flex:1}
+.nav-search{margin-left:auto}
+.nav-search input{width:170px;padding:.35em .8em;font-size:.9rem;border:1px solid var(--line);border-radius:999px}
+.nav-search input:focus{outline:2px solid var(--accent);border-color:var(--accent)}
 nav ul{list-style:none;margin:.9rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;justify-content:center}
 nav ul ul{display:none;position:absolute;background:#fff;border:1px solid var(--line);padding:.5rem .75rem;box-shadow:0 4px 16px rgba(0,0,0,.08)}
 nav li{position:relative}
@@ -77,4 +80,7 @@ th,td{border:1px solid var(--line);padding:.5em .75em;text-align:left}
   .features{grid-template-columns:1fr}
   .hero{min-height:300px}
   .hero-title{font-size:1.6rem}
+  .main-nav{justify-content:center}
+  .nav-search{width:100%;margin-left:0}
+  .nav-search input{width:100%}
 }
