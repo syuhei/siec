@@ -17,8 +17,10 @@ figcaption{font-size:.85rem;color:var(--muted);text-align:center;margin-top:.4em
 .site-header{border-bottom:1px solid var(--line);padding:1.25rem 1.25rem .75rem}
 .site-title{margin:0;font-size:1.4rem;font-weight:700;line-height:1.4;text-align:center}
 .site-title a{color:var(--ink)}
-.site-title img{max-width:560px;width:100%;height:auto;margin:0 auto}
+.site-title img{max-width:680px;width:100%;height:auto;margin:0 auto}
 .site-title span{display:block;font-size:.8rem;font-weight:400;color:var(--muted);letter-spacing:.05em}
+.main-nav{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--line);padding:.55rem 1.25rem}
+.main-nav ul{margin:0}
 nav ul{list-style:none;margin:.9rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;justify-content:center}
 nav ul ul{display:none;position:absolute;background:#fff;border:1px solid var(--line);padding:.5rem .75rem;box-shadow:0 4px 16px rgba(0,0,0,.08)}
 nav li{position:relative}
