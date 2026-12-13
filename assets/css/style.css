@@ -51,11 +51,18 @@ nav li.current>a{color:var(--accent)}
 .cta-band p{margin:.4em 0}
 .cta-band a{color:#fff;font-weight:700;text-decoration:underline}
 main{max-width:760px;margin:0 auto;padding:1.5rem 1.25rem 3rem}
-main:has(.recent-grid){max-width:980px}
-.recent-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:1.5rem}
-.recent-card{margin:0;display:flex;flex-direction:column}
-.recent-card h2{font-size:1.05rem;line-height:1.5}
-.recent-card .thumb img{aspect-ratio:3/2;object-fit:cover}
+main:has(.recent-grid){max-width:1080px}
+h1.recent-heading{border-bottom:0;text-align:center;font-family:"Noto Serif JP",serif;font-weight:400;font-size:1.9rem;letter-spacing:.35em;padding-bottom:0}
+h1.recent-heading span{display:block;font-size:1.05rem;letter-spacing:.25em;color:var(--muted);font-style:italic;margin-top:.5em}
+.recent-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem 1.5rem;margin-top:2rem}
+.card.recent-card{margin:0;display:flex;flex-direction:column;border:0;background:transparent;box-shadow:none;padding:0;text-align:center}
+.card.recent-card:hover{box-shadow:none}
+.card.recent-card .thumb{margin:0}
+.card.recent-card .thumb img{aspect-ratio:8/5;object-fit:cover;border-radius:0}
+.card.recent-card .cat{color:#a68a3f;font-size:.9rem;font-weight:600;letter-spacing:.1em;margin:.9em 0 0}
+.card.recent-card h2{font-size:1.15rem;line-height:1.6;margin:.4em 0}
+.card.recent-card .excerpt{text-align:left;font-size:.95rem;margin:.4em 0}
+.card.recent-card .meta{text-align:right;color:var(--muted);font-size:.85rem;margin:.6em 0 0}
 h1{font-size:1.6rem;line-height:1.5;border-bottom:2px solid var(--line);padding-bottom:.4em}
 h2{font-size:1.25rem;line-height:1.6;margin-top:2em}
 h3{font-size:1.1rem}
