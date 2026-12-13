@@ -21,7 +21,7 @@ figcaption{font-size:.85rem;color:var(--muted);text-align:center;margin-top:.4em
 .site-title a{color:var(--ink)}
 .site-title img{max-width:760px;width:100%;height:auto;margin:0 auto}
 .site-title span{display:block;font-size:.8rem;font-weight:400;color:var(--muted);letter-spacing:.05em}
-.main-nav{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--line);padding:.55rem 1.25rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.main-nav{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--line);padding:.55rem 1.25rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif}
 .main-nav ul{margin:0;flex:1}
 .nav-search{margin-left:auto;display:flex;align-items:center;gap:.25rem}
 .nav-search input{width:170px;padding:.35em .8em;font-size:.9rem;border:1px solid var(--line);border-radius:999px;transition:width .2s ease,opacity .2s ease}
@@ -42,7 +42,7 @@ nav li:has(>ul)>a::after{content:"⌄";margin-left:.35em;color:var(--muted);font
 nav li.current>a{color:var(--accent)}
 .hero{background-size:cover;background-position:center;min-height:420px;display:flex;align-items:flex-end}
 .hero-inner{width:100%;background:linear-gradient(transparent,rgba(0,0,0,.45));color:#fff;padding:6rem 1.25rem 2rem;text-align:center}
-.hero-title{font-family:"Noto Serif JP",serif;font-size:2.2rem;line-height:1.4;margin:0;letter-spacing:.04em}
+.hero-title{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-size:2.2rem;line-height:1.4;margin:0;letter-spacing:.04em}
 .hero-sub{margin:.6em 0 0;font-size:1.05rem}
 .hero-cta{display:inline-block;margin-top:1rem;background:var(--accent);color:#fff;font-weight:700;padding:.6em 1.4em;border-radius:999px}
 .hero-cta:hover{background:var(--accent-dark);text-decoration:none}
@@ -65,7 +65,7 @@ main{max-width:760px;margin:0 auto;padding:1.5rem 1.25rem 3rem}
 .promo-tile span::before{content:"";position:absolute;inset:18px;border:1px solid rgba(255,255,255,.9);pointer-events:none}
 .promo-tile span::after{content:"";display:block;width:56px;height:2px;background:#fff;margin-top:.8em}
 main:has(.recent-grid){max-width:1080px}
-h1.recent-heading{border-bottom:0;text-align:center;font-family:"Noto Serif JP",serif;font-weight:400;font-size:1.9rem;letter-spacing:.35em;padding-bottom:0}
+h1.recent-heading{border-bottom:0;text-align:center;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:400;font-size:1.9rem;letter-spacing:.35em;padding-bottom:0}
 h1.recent-heading span{display:block;font-size:1.05rem;letter-spacing:.25em;color:var(--muted);font-style:italic;margin-top:.5em}
 .recent-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem 1.5rem;margin-top:2rem}
 .card.recent-card{margin:0;display:flex;flex-direction:column;border:0;background:transparent;box-shadow:none;padding:0;text-align:center}
@@ -76,6 +76,7 @@ h1.recent-heading span{display:block;font-size:1.05rem;letter-spacing:.25em;colo
 .card.recent-card h2{font-size:1.15rem;line-height:1.6;margin:.4em 0}
 .card.recent-card .excerpt{text-align:left;font-size:.95rem;margin:.4em 0}
 .card.recent-card .meta{text-align:right;color:var(--muted);font-size:.85rem;margin:.6em 0 0}
+h1,h2,h3{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif}
 h1{font-size:1.6rem;line-height:1.5;border-bottom:2px solid var(--line);padding-bottom:.4em;text-align:center}
 h2{font-size:1.25rem;line-height:1.6;margin-top:2em}
 h3{font-size:1.1rem}
