@@ -1,0 +1,23 @@
+name: Deploy to Sakura (test)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SAKURA_SSH_KEY }}" > ~/.ssh/sakura-deploy
+          chmod 600 ~/.ssh/sakura-deploy
+          ssh-keyscan -H papiko.sakura.ne.jp >> ~/.ssh/known_hosts
+      - name: Deploy to test folder
+        run: |
+          rsync -az --delete \
+            --exclude '.git' --exclude '.github' \
+            ./ papiko@papiko.sakura.ne.jp:~/www/siec.papiko.com/test/

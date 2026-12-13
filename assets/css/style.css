@@ -1,0 +1,54 @@
+/* SIEC static prototype — clean, responsive, Japanese-friendly. No external fonts/CDNs. */
+:root{
+  --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --bg:#ffffff; --soft:#f8fafc;
+  --accent:#1d4ed8; --accent-soft:#dbeafe;
+}
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.85}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;height:auto;display:block}
+figure{margin:1.5em 0}
+figcaption{font-size:.85rem;color:var(--muted);text-align:center;margin-top:.4em}
+.site-header{border-bottom:1px solid var(--line);padding:1rem 1.25rem .5rem}
+.site-title{margin:0;font-size:1.4rem;font-weight:700;line-height:1.4}
+.site-title a{color:var(--ink)}
+.site-title span{display:block;font-size:.8rem;font-weight:400;color:var(--muted);letter-spacing:.05em}
+nav ul{list-style:none;margin:.75rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.25rem 1.25rem}
+nav ul ul{display:none;position:absolute;background:#fff;border:1px solid var(--line);padding:.5rem .75rem;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+nav li{position:relative}
+nav li:hover>ul{display:block}
+nav ul ul li{display:block;margin:.25rem 0}
+nav a{color:var(--ink);font-weight:600;font-size:.95rem}
+nav li.current>a{color:var(--accent)}
+main{max-width:760px;margin:0 auto;padding:1.5rem 1.25rem 3rem}
+h1{font-size:1.6rem;line-height:1.5;border-bottom:2px solid var(--line);padding-bottom:.4em}
+h2{font-size:1.25rem;line-height:1.6;margin-top:2em}
+h3{font-size:1.1rem}
+p{margin:1em 0}
+ul,ol{padding-left:1.5em}
+li{margin:.35em 0}
+.meta{color:var(--muted);font-size:.88rem}
+.meta a{color:var(--muted)}
+.card{border:1px solid var(--line);border-radius:8px;padding:1rem 1.25rem;margin:1.25rem 0;background:var(--soft)}
+.card h2{margin:.2em 0 .3em;font-size:1.15rem;border:none}
+.card .thumb{margin:-1rem -1.25rem 1rem}
+.card .thumb img{width:100%;border-radius:8px 8px 0 0}
+.card p{margin:.5em 0}
+.pager{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:2.5rem 0 0;padding-top:1rem;border-top:1px solid var(--line)}
+.pager a{font-weight:600}
+.map iframe,.featured img{width:100%}
+iframe{max-width:100%;border:0}
+input[type="search"]{width:100%;max-width:480px;padding:.6em .8em;font-size:1rem;border:1px solid var(--line);border-radius:6px}
+.site-footer{border-top:1px solid var(--line);padding:1.5rem 1.25rem;text-align:center;color:var(--muted);font-size:.85rem}
+.site-footer p{margin:.3em 0}
+.prototype-note{font-size:.8rem}
+table{border-collapse:collapse;width:100%;margin:1em 0}
+th,td{border:1px solid var(--line);padding:.5em .75em;text-align:left}
+@media (max-width:600px){
+  html{font-size:15px}
+  h1{font-size:1.35rem}
+  nav ul{gap:.25rem .9rem}
+}
