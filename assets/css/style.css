@@ -34,7 +34,8 @@ nav li{position:relative}
 nav li:hover>ul{display:block}
 nav ul ul li{display:block;margin:.25rem 0}
 nav ul ul a{white-space:nowrap}
-nav a{color:var(--ink);font-weight:600;font-size:.95rem}
+nav a{color:var(--ink);font-weight:600;font-size:.9rem}
+nav li:has(>ul)>a::after{content:"⌄";margin-left:.35em;color:var(--muted);font-size:.85em}
 nav li.current>a{color:var(--accent)}
 .hero{background-size:cover;background-position:center;min-height:420px;display:flex;align-items:flex-end}
 .hero-inner{width:100%;background:linear-gradient(transparent,rgba(0,0,0,.45));color:#fff;padding:6rem 1.25rem 2rem;text-align:center}
