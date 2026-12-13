@@ -10,6 +10,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # Rebuild the search index from the HTML files, so added/updated
+      # pages are searchable without touching search.json by hand.
+      # Runs before the /test/ path rewrite below.
+      - name: Rebuild search index
+        run: python3 scripts/build_search.py
       - name: Set up SSH
         run: |
           mkdir -p ~/.ssh
