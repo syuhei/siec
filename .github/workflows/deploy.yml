@@ -16,8 +16,25 @@ jobs:
           echo "${{ secrets.SAKURA_SSH_KEY }}" > ~/.ssh/sakura-deploy
           chmod 600 ~/.ssh/sakura-deploy
           ssh-keyscan -H papiko.sakura.ne.jp >> ~/.ssh/known_hosts
+      # Test folder only: rewrite root-relative paths ("/assets/...") to
+      # "/test/..." so the site works under /test/. This runs on the
+      # runner's checkout copy only; the repository files are unchanged,
+      # so production deploys keep root-relative paths as-is.
+      - name: Rewrite root-relative paths for /test/
+        run: |
+          find . -type f \( -name '*.html' -o -name '*.css' -o -name '*.js' \) \
+            -not -path './.git/*' -not -path './.github/*' \
+            -exec sed -i -E \
+              -e 's#(href|src|action|poster)="/#\1="/test/#g' \
+              -e "s#fetch\\('/#fetch('/test/#g" \
+              -e 's#url\(/#url(/test/#g' {} +
+          sed -i -E \
+            -e 's#https://siec\.papiko\.com/#https://siec.papiko.com/test/#g' \
+            -e 's#"url": "/#"url": "/test/#g' \
+            sitemap.xml search.json
       - name: Deploy to test folder
         run: |
           rsync -az --delete \
+            -e "ssh -i ~/.ssh/sakura-deploy -o StrictHostKeyChecking=yes" \
             --exclude '.git' --exclude '.github' \
             ./ papiko@papiko.sakura.ne.jp:~/www/siec/test/
