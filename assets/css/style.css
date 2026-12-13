@@ -11,6 +11,9 @@ a{color:var(--accent);text-decoration:none}
 mark{background:none;color:#cc0000;font-weight:700}
 a:hover{text-decoration:underline}
 img{max-width:100%;height:auto;display:block}
+.alignleft{float:left;margin:.2rem 1.25rem 1rem 0}
+.alignright{float:right;margin:.2rem 0 1rem 1.25rem}
+main article::after{content:"";display:block;clear:both}
 figure{margin:1.5em 0}
 figcaption{font-size:.85rem;color:var(--muted);text-align:center;margin-top:.4em}
 .site-header{border-bottom:1px solid var(--line);padding:1.25rem 1.25rem .75rem}
@@ -111,6 +114,7 @@ th,td{border:1px solid var(--line);padding:.5em .75em;text-align:left}
   .hero{min-height:300px}
   .hero-title{font-size:1.6rem}
   .main-nav{justify-content:center}
+  .alignleft,.alignright{float:none;display:block;margin:0 auto 1rem;max-width:100%}
   nav ul ul{min-width:min(18rem,calc(100vw - 2.5rem))}
   nav ul ul a{white-space:normal}
   .nav-search{margin-left:0}
