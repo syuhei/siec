@@ -1,4 +1,11 @@
-name: Deploy to Sakura (test)
+name: Deploy to Sakura (production)
+
+# PRODUCTION workflow for syuhei/siec. Prepared 2026-12-13, NOT yet active.
+# To cut over: replace .github/workflows/deploy.yml with this file and push
+# to main. That push deploys the static site to the production root
+# (https://siec.papiko.com/) with rsync --delete, which REMOVES the
+# WordPress files (wp/, index.php, old .htaccess) from the server.
+# Do NOT push this before the backup in CUTOVER.md is verified.
 
 on:
   push:
@@ -12,7 +19,6 @@ jobs:
       - uses: actions/checkout@v4
       # Rebuild the search index from the HTML files, so added/updated
       # pages are searchable without touching search.json by hand.
-      # Runs before the /test/ path rewrite below.
       - name: Rebuild search index
         run: python3 scripts/build_search.py
       - name: Set up SSH
@@ -21,25 +27,9 @@ jobs:
           echo "${{ secrets.SAKURA_SSH_KEY }}" > ~/.ssh/sakura-deploy
           chmod 600 ~/.ssh/sakura-deploy
           ssh-keyscan -H papiko.sakura.ne.jp >> ~/.ssh/known_hosts
-      # Test folder only: rewrite root-relative paths ("/assets/...") to
-      # "/test/..." so the site works under /test/. This runs on the
-      # runner's checkout copy only; the repository files are unchanged,
-      # so production deploys keep root-relative paths as-is.
-      - name: Rewrite root-relative paths for /test/
-        run: |
-          find . -type f \( -name '*.html' -o -name '*.css' -o -name '*.js' \) \
-            -not -path './.git/*' -not -path './.github/*' \
-            -exec sed -i -E \
-              -e 's#(href|src|action|poster)="/#\1="/test/#g' \
-              -e "s#fetch\\('/#fetch('/test/#g" \
-              -e 's#url\(/#url(/test/#g' {} +
-          sed -i -E \
-            -e 's#https://siec\.papiko\.com/#https://siec.papiko.com/test/#g' \
-            -e 's#"url": "/#"url": "/test/#g' \
-            sitemap.xml search.json
-      - name: Deploy to test folder
+      - name: Deploy to production root
         run: |
           rsync -az --delete \
             -e "ssh -i ~/.ssh/sakura-deploy -o StrictHostKeyChecking=yes" \
             --exclude '.git' --exclude '.github' \
-            ./ papiko@papiko.sakura.ne.jp:~/www/siec/test/
+            ./ papiko@papiko.sakura.ne.jp:~/www/siec/
